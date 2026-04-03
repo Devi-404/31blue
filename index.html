@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI_MATH // BRUTALIST_LAB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono&display=swap');
+        
+        :root {
+            --acid-green: #dfff00;
+            --deep-black: #080808;
+        }
+
+        body {
+            background-color: var(--deep-black);
+            color: white;
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        canvas#bg-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .brutalist-border {
+            border: 4px solid white;
+            transition: all 0.2s ease;
+        }
+
+        .brutalist-border:hover {
+            background: white;
+            color: black;
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0px var(--acid-green);
+        }
+
+        h1 { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; line-height: 0.8; }
+
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        #vector-canvas {
+            background: #111;
+            width: 100%;
+            height: 400px;
+            border: 2px solid #333;
+        }
+
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            border-top: 2px solid white;
+            border-bottom: 2px solid white;
+            padding: 10px 0;
+        }
+
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 20s linear infinite;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-3d"></canvas>
+
+    <div class="fixed left-0 top-0 h-full w-16 border-r border-white/20 flex flex-col items-center py-10 z-50 mix-blend-difference">
+        <div class="text-xs font-bold vertical-text tracking-widest opacity-50 mb-20">SYSTEM_v4.0</div>
+        <div class="flex flex-col gap-8">
+            <div class="w-2 h-2 bg-white rounded-full"></div>
+            <div class="w-2 h-2 border border-white rounded-full"></div>
+            <div class="w-2 h-2 border border-white rounded-full"></div>
+        </div>
+    </div>
+
+    <main class="pl-24 pr-10">
+        
+        <section class="h-screen flex flex-col justify-center">
+            <h1 class="text-[12vw] md:text-[15vw] tracking-tighter">MATH<br><span class="text-transparent" style="-webkit-text-stroke: 2px white;">FOR</span><br><span class="text-[var(--acid-green)]">AI/ML</span></h1>
+            <div class="mt-10 max-w-xl">
+                <p class="text-lg leading-tight">DECONSTRUCTING ALGORITHMS THROUGH PURE GEOMETRY AND DIMENSIONAL CALCULUS.</p>
+                <div class="mt-6 flex gap-4">
+                    <button class="brutalist-border px-8 py-3 font-bold uppercase text-sm">Initialize Simulation</button>
+                    <button class="px-8 py-3 font-bold uppercase text-sm opacity-50 underline">Documentation</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee mb-20">
+            <span>LINEAR ALGEBRA // MULTIVARIABLE CALCULUS // PROBABILITY THEORY // OPTIMIZATION // TENSOR DECOMPOSITION</span>
+        </div>
+
+        <section class="grid lg:grid-cols-3 gap-0 mb-40 border-t border-l border-white/20">
+            <div class="p-10 border-r border-b border-white/20">
+                <h3 class="text-[var(--acid-green)] font-bold mb-4">// 01 VECTOR SPACES</h3>
+                <p class="text-sm opacity-60">How AI perceives the world as coordinates in high-dimensional manifolds.</p>
+            </div>
+            <div class="p-10 border-r border-b border-white/20">
+                <h3 class="text-white font-bold mb-4">// 02 STOCHASTICITY</h3>
+                <p class="text-sm opacity-60">The role of randomness in escaping local minima during weight updates.</p>
+            </div>
+            <div class="p-10 border-r border-b border-white/20 bg-white text-black">
+                <h3 class="font-bold mb-4">// 03 AUTODIFF</h3>
+                <p class="text-sm opacity-80">Automatic differentiation: the mathematical engine behind backpropagation.</p>
+            </div>
+        </section>
+
+        <section class="pb-40">
+            <div class="flex justify-between items-end mb-10">
+                <h2 class="text-5xl font-bold uppercase italic">Interactive<br>Vector_Field</h2>
+                <div class="text-xs opacity-40 text-right">MOVE_MOUSE_TO_WARP_TOPOLOGY<br>CLICK_TO_INJECT_DATA</div>
+            </div>
+            
+            <div class="grid lg:grid-cols-4 gap-10">
+                <div class="lg:col-span-3">
+                    <canvas id="vector-canvas" class="brutalist-border"></canvas>
+                </div>
+                <div class="flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="text-[10px] uppercase tracking-tighter opacity-50">Flow Intensity</label>
+                            <input type="range" class="w-full mt-2 accent-[var(--acid-green)]">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase tracking-tighter opacity-50">Entropy Level</label>
+                            <input type="range" class="w-full mt-2 accent-[var(--acid-green)]">
+                        </div>
+                    </div>
+                    <div class="p-6 bg-[#111] border-l-4 border-[var(--acid-green)]">
+                        <div class="text-xs mono">LOG_01: GRADIENT_DESCENDING...</div>
+                        <div class="text-xs mono">LOG_02: MAPPING_DIMENSIONS...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- 1. THREE.JS: DEFORMABLE TOPOLOGICAL MESH ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-3d'), alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        // A Plane Geometry made of particles
+        const geometry = new THREE.PlaneGeometry(25, 25, 60, 60);
+        const material = new THREE.PointsMaterial({
+            size: 0.02,
+            color: 0x555555,
+            transparent: true,
+            opacity: 0.5
+        });
+
+        const mesh = new THREE.Points(geometry, material);
+        mesh.rotation.x = -Math.PI / 2.5;
+        scene.add(mesh);
+
+        camera.position.z = 8;
+
+        let mouse = { x: 0, y: 0 };
+        document.addEventListener('mousemove', (e) => {
+            mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            
+            const positions = geometry.attributes.position.array;
+            const time = Date.now() * 0.001;
+
+            for (let i = 0; i < positions.length; i += 3) {
+                const x = positions[i];
+                const y = positions[i + 1];
+                
+                // Mathematical wave + mouse interaction
+                const dist = Math.sqrt((x - mouse.x * 10) ** 2 + (y - mouse.y * 10) ** 2);
+                const wave = Math.sin(x * 0.5 + time) * Math.cos(y * 0.5 + time) * 0.5;
+                const deformation = Math.exp(-dist * 0.5) * 2;
+                
+                positions[i + 2] = wave + deformation;
+            }
+            geometry.attributes.position.needsUpdate = true;
+
+            mesh.rotation.z += 0.001;
+            renderer.render(scene, camera);
+        }
+        animate3D();
+
+        // --- 2. 2D VECTOR FIELD SIMULATION ---
+        const vCanvas = document.getElementById('vector-canvas');
+        const vCtx = vCanvas.getContext('2d');
+        let vWidth, vHeight;
+
+        function resizeV() {
+            vWidth = vCanvas.width = vCanvas.offsetWidth;
+            vHeight = vCanvas.height = vCanvas.offsetHeight;
+        }
+        window.addEventListener('resize', resizeV);
+        resizeV();
+
+        const particles = [];
+        for(let i=0; i<150; i++) {
+            particles.push({
+                x: Math.random() * vWidth,
+                y: Math.random() * vHeight,
+                vx: 0, vy: 0,
+                history: []
+            });
+        }
+
+        function drawVectorField() {
+            vCtx.fillStyle = 'rgba(10, 10, 10, 0.1)'; // Fade effect
+            vCtx.fillRect(0, 0, vWidth, vHeight);
+
+            particles.forEach(p => {
+                // Perlin-style noise field (simplified)
+                const angle = (Math.sin(p.x * 0.005) + Math.cos(p.y * 0.005)) * Math.PI;
+                p.vx += Math.cos(angle) * 0.2;
+                p.vy += Math.sin(angle) * 0.2;
+
+                // Mouse gravity
+                const dx = mouse.x * vWidth/2 + vWidth/2 - p.x;
+                const dy = -mouse.y * vHeight/2 + vHeight/2 - p.y;
+                const d = Math.sqrt(dx*dx + dy*dy);
+                if(d < 200) {
+                    p.vx += dx * 0.01;
+                    p.vy += dy * 0.01;
+                }
+
+                p.x += p.vx; p.y += p.vy;
+                p.vx *= 0.95; p.vy *= 0.95; // Friction
+
+                // Wrap boundaries
+                if(p.x < 0) p.x = vWidth; if(p.x > vWidth) p.x = 0;
+                if(p.y < 0) p.y = vHeight; if(p.y > vHeight) p.y = 0;
+
+                vCtx.fillStyle = '#dfff00';
+                vCtx.fillRect(p.x, p.y, 2, 2);
+            });
+
+            requestAnimationFrame(drawVectorField);
+        }
+        drawVectorField();
+
+        // --- 3. UI ANIMATIONS ---
+        gsap.from("h1", { y: 100, opacity: 0, duration: 1.5, ease: "expo.out", stagger: 0.2 });
+    </script>
+</body>
+</html>
